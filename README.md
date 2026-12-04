@@ -69,7 +69,7 @@ python3 verify_g12.py
 python3 -m unittest -v test_sanity.py
 ```
 
-The sanity tests check paths, complete graphs, and a connected split graph against known values for the two damage parameters.
+The sanity tests check paths, cycles, complete graphs, complete multipartite graphs, and a connected split graph against published values for the damage parameters.
 
 The verifier reports:
 

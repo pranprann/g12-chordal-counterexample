@@ -117,7 +117,11 @@ def exact_gamma_c(n, adj):
 
 
 def exact_damage_game(n, adj, zombie_mode=True):
-  """Exact backward-induction minimax solver over (z, s, damaged_mask)."""
+  """Exact finite-state fixed-point minimax solver.
+
+  The damaged set grows monotonically. New-damage transitions move to a
+  strictly larger mask, while each fixed mask is solved by monotone relaxation.
+  """
   dist = all_pairs_distances(n, adj)
   pursuer_moves = [[[] for _ in range(n)] for _ in range(n)]
   for z in range(n):
@@ -145,6 +149,9 @@ def exact_damage_game(n, adj, zombie_mode=True):
     for s in range(n):
       if not (mask & (1 << s)):
         mask2 = mask | (1 << s)
+        # The pursuer has just failed to capture at s. The survivor now
+        # completes a move (possibly a pass), so s is damaged before the next
+        # pursuer-turn state represented by vp_next.
         vp_next = solve_mask(mask2)
         for z_p in range(n):
           if z_p != s:
